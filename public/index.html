@@ -22,17 +22,17 @@
       to avoid connecting the SDK to running emulators.
     -->
     <script defer src="/__/firebase/init.js?useEmulator=true"></script>
-    <link href="./style.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
   </head>
-  <body>
-    <div id="message">
-      <h2 class="text-3xl font-bold">Welcome</h2>
-      <h1>Firebase Hosting Setup Complete</h1>
-      <p>You're seeing this because you've successfully setup Firebase Hosting. Now it's time to go build something extraordinary!</p>
-      <a target="_blank" href="https://firebase.google.com/docs/hosting/">Open Hosting Documentation</a>
+  <body id="man" class="flex flex-col align-middle justify-center items-center lg:p-[5rem] xl:p-[6rem] p-[3rem] bg-linear-to-r from-yellow-50 via-[#F4F2E1] via-50% to-yellow-50 to-90%">
+    <div class="flex text-center items-center h-[5vh]">
+      <h1 class="font-[Libre_Caslon_Text] font-bold text-5xl text-green-900 text-center flex">Our <div class="px-3 underline italic">Catalog</div></h1>
     </div>
-    <p id="load">Firebase SDK Loading&hellip;</p>
 
     <script>
       document.addEventListener('DOMContentLoaded', function() {

@@ -3,6 +3,9 @@
 .flex {
   display: flex;
 }
+.grid {
+  display: grid;
+}
 .h-\[5vh\] {
   height: 5vh;
 }
@@ -12,14 +15,33 @@
 .h-\[100vh\] {
   height: 100vh;
 }
+.h-auto {
+  height: auto;
+}
+.w-\[28\%\] {
+  width: 28%;
+}
+.w-\[100\%\] {
+  width: 100%;
+}
+.grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .flex-col {
   flex-direction: column;
 }
 .items-center {
   align-items: center;
 }
+.justify-between {
+  justify-content: space-between;
+}
 .justify-center {
   justify-content: center;
+}
+.border-4 {
+  border-style: var(--tw-border-style);
+  border-width: 4px;
 }
 .bg-linear-to-bl {
   --tw-gradient-position: to bottom left;
@@ -66,8 +88,14 @@
 .align-middle {
   vertical-align: middle;
 }
+.align-top {
+  vertical-align: top;
+}
 .font-\[Libre_Caslon_Text\] {
   font-family: Libre Caslon Text;
+}
+.font-\[PT_Serif\] {
+  font-family: PT Serif;
 }
 .italic {
   font-style: italic;
@@ -75,8 +103,33 @@
 .underline {
   text-decoration-line: underline;
 }
+.opacity-50 {
+  opacity: 50%;
+}
+.transition-all {
+  transition-property: all;
+  transition-timing-function: var(--tw-ease, ease);
+  transition-duration: var(--tw-duration, 0s);
+}
+.duration-200 {
+  --tw-duration: 200ms;
+  transition-duration: 200ms;
+}
+@media (hover: hover) {
+  .hover\:scale-110:hover {
+    --tw-scale-x: 110%;
+    --tw-scale-y: 110%;
+    --tw-scale-z: 110%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+}
 #man {
   font-size: 100vw;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
 }
 @property --tw-gradient-position {
   syntax: "*";
@@ -120,9 +173,29 @@
   inherits: false;
   initial-value: 100%;
 }
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
+      --tw-border-style: solid;
       --tw-gradient-position: initial;
       --tw-gradient-from: #0000;
       --tw-gradient-via: #0000;
@@ -132,6 +205,10 @@
       --tw-gradient-from-position: 0%;
       --tw-gradient-via-position: 50%;
       --tw-gradient-to-position: 100%;
+      --tw-duration: initial;
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+      --tw-scale-z: 1;
     }
   }
 }

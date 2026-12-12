@@ -23,54 +23,48 @@
     -->
     <script defer src="/__/firebase/init.js?useEmulator=true"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
   </head>
-  <body id="man" class="flex flex-col align-middle justify-center items-center lg:p-[5rem] xl:p-[6rem] p-[3rem] bg-linear-to-r from-yellow-50 via-[#F4F2E1] via-50% to-yellow-50 to-90%">
+  <body class="flex flex-col align-middle justify-center items-center lg:p-[5rem] xl:p-[6rem] p-[3rem] gap-y-8 bg-linear-to-r from-yellow-50 via-[#F4F2E1] via-50% to-yellow-50 to-90%">
     <div class="flex text-center items-center h-[5vh]">
       <h1 class="font-[Libre_Caslon_Text] font-bold text-5xl text-green-900 text-center flex">Our <div class="px-3 underline italic">Catalog</div></h1>
     </div>
+    <div id="listings" class="grid grid-cols-3 gap-3 w-[100%] py-14">
+      <div class="bg-green-900 bg-opacity-70 drop-shadow-sm rounded-xl w-[100%] py-6 px-5 border-4 border-orange-200 flex flex-col hover:scale-110 hover:border-orange-300 transition-all duration-200 ease-in-out text-yellow-50 font-[PT_Serif]">
+        
+        <div class="gap-1 flex justify-between align-top">
+          <h2 id="name" class="font-[Libre_Caslon_Text] font-semibold text-7xl italic text-yellow-200">
+            Emerald
+          </h2>
+          
+          <h3 id="price" class="font-medium text-lg underline">
+            $price
+          </h3>
+        </div>
+        <h2 class="text-2xl font-medium">Sale Ranking: <span id="sale-ranking" class="font-semibold text-orange-300">1</span></h2>
 
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        const loadEl = document.querySelector('#load');
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
-        // // The Firebase SDK is initialized and available here!
-        //
-        // firebase.auth().onAuthStateChanged(user => { });
-        // firebase.database().ref('/path/to/ref').on('value', snapshot => { });
-        // firebase.firestore().doc('/foo/bar').get().then(() => { });
-        // firebase.functions().httpsCallable('yourFunction')().then(() => { });
-        // firebase.messaging().requestPermission().then(() => { });
-        // firebase.storage().ref('/path/to/ref').getDownloadURL().then(() => { });
-        // firebase.analytics(); // call to activate
-        // firebase.analytics().logEvent('tutorial_completed');
-        // firebase.performance(); // call to activate
-        //
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+        <h1 class="font-semibold text-2xl pt-15">Commonly bought with:</h1>
+        <div id="pairedChart"></div>
+        <h1 class="font-semibold text-2xl pt-5">A favourite among:</h1>
+        <div id="zodiacChart"></div>
+      </div>
+    </div>
+    
 
-        try {
-          let app = firebase.app();
-          let features = [
-            'auth', 
-            'database', 
-            'firestore',
-            'functions',
-            'messaging', 
-            'storage', 
-            'analytics', 
-            'remoteConfig',
-            'performance',
-          ].filter(feature => typeof app[feature] === 'function');
-          loadEl.textContent = `Firebase SDK loaded with ${features.join(', ')}`;
-        } catch (e) {
-          console.error(e);
-          loadEl.textContent = 'Error loading the Firebase SDK, check the console.';
-        }
-      });
-    </script>
+
+    <!--
+    idk why the firebase import path gives me an error but it does so...
+    ideally i dont want to use the cdn import method but it really doesnt matter
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script type="module" src="./firebase.js"></script>
+    <script type="module" src="./update_page.js"></script>
   </body>
 </html>

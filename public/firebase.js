@@ -1,6 +1,6 @@
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import { getDatabase, ref, get, set, onValue } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-database.js";
+import { getDatabase, ref, get, set, query, orderByChild } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-database.js";
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
 
@@ -34,7 +34,7 @@ const itemData = {
         }
     },
     "ruby": {
-        "purchase_amt": 2,
+        "purchase_amt": 4,
         "price": 2.3,
         "last_purchase_time": new Date(2025, 3, 10, 2, 20),
         "zodiacbuys": [0,0,0,1,0,1,2,0,1,0,0,1],
@@ -43,23 +43,41 @@ const itemData = {
             "solo": 2
         }
     },
+    "tylenol": {
+        "purchase_amt": 3,
+        "price": 2.3,
+        "last_purchase_time": new Date(2025, 3, 10, 2, 20),
+        "zodiacbuys": [0,2,0,1,0,1,2,0,1,0,0,1],
+        "pairings": {
+            "name": 0,
+            "solo": 3
+        }
+    },
 };
 
-writeSampleData(itemData)
+// writeSampleData(itemData)
 
 // get data
-let iDat = {};
+let iDat = [];
 console.log("data");
-await get(saleDatRef).then((snapshot) => {
+const saleDataSort = query(saleDatRef, orderByChild("purchase_amt"));
+try {
+    
+    const snapshot = await get(saleDataSort);
     if (snapshot.exists()) {
-        console.log(snapshot.val());
-        iDat = snapshot.val()
+        snapshot.forEach((child) => {
+            iDat.push({name: child.key, dat: child.val()});
+        });
     } else {
         console.log("no data");
     }
-}).catch((err) => {
+
+    iDat.reverse();
+
+}
+catch (err) {
     console.error(err);
-});
+};
 
 console.log(iDat);
     

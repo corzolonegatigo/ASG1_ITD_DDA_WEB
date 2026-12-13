@@ -105,7 +105,7 @@ const grid = document.getElementById("listings");
 
 // iterates through every value in the dict. [key, data] == [key, value]
 iDat.forEach((data, i) => {
-    console.log(data);
+    console.log(data.dat);
     console.log("hi");
     const listing = document.createElement("div");
     listing.className = "bg-green-900 bg-opacity-70 drop-shadow-sm rounded-xl w-[100%] p-7 border-4 border-orange-200 flex flex-col hover:scale-110 hover:border-orange-300 transition-all duration-200 ease-in-out text-yellow-50 font-[PT_Serif]"
@@ -144,11 +144,16 @@ iDat.forEach((data, i) => {
     let zodiacData = data.dat.zodiacbuys;
 
     // load & format data
+    /*
     Object.entries(data.dat.pairings).forEach(([key, value]) => {
         console.log(key, value);
         pairedLabels.push(key);
         pairedData.push(value);
     });
+    */
+
+    pairedLabels = data.dat.pairedItem;
+    pairedData = data.dat.pairedCount;
 
     console.log(pairedData);
 

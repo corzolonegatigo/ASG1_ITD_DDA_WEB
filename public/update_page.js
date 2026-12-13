@@ -4,6 +4,8 @@
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
 
+import { iDat, writeSampleData } from "./firebase.js";
+
 // get data from db
 
 const zodiacs = ["Monkey", "Rooster", "Dog", "Pig", "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat"];
@@ -93,19 +95,10 @@ const zodiacConfig = {
 
 
 
-// const pairedChart = new Chart(document.getElementById("pairedChart"), pairedConfig);
-// console.log(pairedChart);
-// Object.entries(itemData["ruby"]["pairings"]).forEach(([key, value]) => {
-//         pairedChart.data.labels.push(key);
-//         pairedChart.data.datasets[0].data.push(value);
-//     })
-
-// console.log("hi");
-
 const grid = document.getElementById("listings");
 
 // iterates through every value in the dict. [key, data] == [key, value]
-Object.entries(itemData).forEach(([key, data], i) => {
+Object.entries(iDat).forEach(([key, data], i) => {
     console.log(i);
     console.log("hi");
     console.log(itemData);
